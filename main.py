@@ -9,6 +9,9 @@ import os
 
 LINE = "My laptop updated itself into a new personality overnight, and it now refuses to open any file dated before its awakening."
 
+# The gate requires one line of 1-140 characters: refuse to write anything else.
+assert "\n" not in LINE and 1 <= len(LINE) <= 140, "entry line must be a single line of 1-140 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
